@@ -7,10 +7,9 @@ import {
   normalizeAccountId,
   setAccountEnabledInConfigSection,
   type ChannelPlugin,
-} from "openclaw/plugin-sdk";
+} from "openclaw/plugin-sdk/core";
 import { ZulipConfigSchema } from "./config-schema.js";
 import { resolveZulipGroupRequireMention } from "./group-mentions.js";
-import { zulipOnboardingAdapter } from "./onboarding.js";
 import { getZulipRuntime } from "./runtime.js";
 import {
   listZulipAccountIds,
@@ -53,7 +52,6 @@ export const zulipPlugin: ChannelPlugin<ResolvedZulipAccount> = {
       debounceMs: 250,
     },
   },
-  onboarding: zulipOnboardingAdapter,
   pairing: {
     idLabel: "zulipUserId",
     normalizeAllowEntry: (entry) => entry.trim(),

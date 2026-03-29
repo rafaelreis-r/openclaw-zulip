@@ -1,5 +1,5 @@
-import type { ChannelOnboardingAdapter, OpenClawConfig, WizardPrompter } from "openclaw/plugin-sdk";
-import { DEFAULT_ACCOUNT_ID, normalizeAccountId } from "openclaw/plugin-sdk";
+import type { OpenClawConfig, WizardPrompter } from "openclaw/plugin-sdk";
+import { DEFAULT_ACCOUNT_ID, normalizeAccountId } from "openclaw/plugin-sdk/core";
 import { promptAccountId } from "./onboarding-helpers.js";
 import {
   listZulipAccountIds,
@@ -22,7 +22,7 @@ async function noteZulipSetup(prompter: WizardPrompter): Promise<void> {
   );
 }
 
-export const zulipOnboardingAdapter: ChannelOnboardingAdapter = {
+export const zulipOnboardingAdapter = {
   channel,
   getStatus: async ({ cfg }) => {
     const configured = listZulipAccountIds(cfg).some((accountId) => {
